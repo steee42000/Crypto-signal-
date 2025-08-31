@@ -8,19 +8,27 @@ class LawsManager:
         """
         Inizializza il sistema delle leggi con valori di default.
         """
-        self.leggi_servizio_militare = "volontari"  # es. 'volontari', 'coscrizione limitata'
-        self.leggi_economiche = "economia_civile" # es. 'economia_civile', 'mobilitazione parziale'
+        # Leggi sulla coscrizione
+        self.opzioni_legge_coscrizione = [
+            "Volontari",
+            "Coscrizione Limitata",
+            "Servizio Esteso",
+            "Servizio Obbligatorio"
+        ]
+        self.indice_legge_coscrizione = 0
+        self.legge_coscrizione = self.opzioni_legge_coscrizione[self.indice_legge_coscrizione]
 
-    def imposta_legge(self, tipo_legge, valore):
+        # Leggi economiche (per ora non interattive)
+        self.legge_economica = "Economia Civile"
+
+    def cycle_conscription_law(self):
         """
-        Imposta una nuova legge.
+        Passa alla legge di coscrizione successiva.
         """
-        if hasattr(self, tipo_legge):
-            setattr(self, tipo_legge, valore)
-            print(f"Nuova legge in vigore: {tipo_legge.replace('_', ' ').title()} = {valore}")
-        else:
-            print(f"Errore: tipo di legge '{tipo_legge}' non riconosciuto.")
+        self.indice_legge_coscrizione = (self.indice_legge_coscrizione + 1) % len(self.opzioni_legge_coscrizione)
+        self.legge_coscrizione = self.opzioni_legge_coscrizione[self.indice_legge_coscrizione]
+        print(f"Nuova legge di coscrizione: {self.legge_coscrizione}")
 
     def __str__(self):
-        return (f"Leggi(Servizio Militare: {self.leggi_servizio_militare}, "
-                f"Economiche: {self.leggi_economiche})")
+        return (f"Leggi(Coscrizione: {self.legge_coscrizione}, "
+                f"Economia: {self.legge_economica})")

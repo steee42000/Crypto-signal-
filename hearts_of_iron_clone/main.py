@@ -52,7 +52,7 @@ def draw_ui(surface, nation):
 
     # Dati leggi
     laws = nation.laws
-    draw_text(surface, f"Leggi Militari: {laws.leggi_servizio_militare}", (x, y), UI_FONT)
+    draw_text(surface, f"Legge Coscrizione: {laws.legge_coscrizione}", (x, y), UI_FONT)
 
 
 # Main game loop
@@ -66,6 +66,11 @@ while running:
         # Gestisce il tick di aggiornamento dei sistemi
         if event.type == UPDATE_SYSTEMS:
             player_nation.update()
+
+        # Gestisce l'input del giocatore
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_l:
+                player_nation.laws.cycle_conscription_law()
 
     # Fill the background
     screen.fill(BLACK)
